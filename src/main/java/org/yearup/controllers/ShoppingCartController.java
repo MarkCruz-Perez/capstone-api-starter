@@ -15,23 +15,20 @@ import java.security.Principal;
 @RequestMapping("/cart")
 @CrossOrigin
 @PreAuthorize("isAuthenticated()")
-public class ShoppingCartController
-{
+public class ShoppingCartController {
     private final ShoppingCartService shoppingCartService;
     private final UserService userService;
 
     public ShoppingCartController(
             ShoppingCartService shoppingCartService,
-            UserService userService)
-    {
+            UserService userService) {
         this.shoppingCartService = shoppingCartService;
         this.userService = userService;
     }
 
     // View the logged-in customer's cart.
     @GetMapping
-    public ShoppingCart getCart(Principal principal)
-    {
+    public ShoppingCart getCart(Principal principal) {
         return shoppingCartService.getByUserId(
                 getCurrentUserId(principal));
     }
@@ -40,8 +37,7 @@ public class ShoppingCartController
     @PostMapping("/products/{productId}")
     public ResponseEntity<ShoppingCart> addProduct(
             @PathVariable int productId,
-            Principal principal)
-    {
+            Principal principal) {
         ShoppingCart cart = shoppingCartService.addProduct(
                 getCurrentUserId(principal), productId);
 
@@ -53,8 +49,7 @@ public class ShoppingCartController
     public ShoppingCart updateQuantity(
             @PathVariable int productId,
             @RequestBody ShoppingCartItem item,
-            Principal principal)
-    {
+            Principal principal) {
         return shoppingCartService.updateQuantity(
                 getCurrentUserId(principal),
                 productId,
@@ -63,19 +58,16 @@ public class ShoppingCartController
 
     // Empty the customer's cart.
     @DeleteMapping
-    public ShoppingCart clearCart(Principal principal)
-    {
+    public ShoppingCart clearCart(Principal principal) {
         return shoppingCartService.clearCart(
                 getCurrentUserId(principal));
     }
 
     // Identify the currently logged-in customer.
-    private int getCurrentUserId(Principal principal)
-    {
+    private int getCurrentUserId(Principal principal) {
         User user = userService.getByUserName(principal.getName());
 
-        if (user == null)
-        {
+        if (user == null) {
             throw new ResponseStatusException(
                     HttpStatus.UNAUTHORIZED,
                     "Authenticated user was not found.");
@@ -83,4 +75,4 @@ public class ShoppingCartController
 
         return user.getId();
     }
-
+}
