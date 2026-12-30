@@ -70,4 +70,4 @@ public class CategoriesController
         // delete the category by id and return status 204 No Content
         return null;
     }
-}
+
